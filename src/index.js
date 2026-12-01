@@ -29,7 +29,7 @@ const findInChildDirectories = (directory, component) => {
   const files = readdirSync(directory, { recursive: true })
   for (const file of files) {
     const filePath = join(directory, file)
-    if (file.endsWith(`/${component}.twig`)) {
+    if (normalizePath(file).endsWith(`/${component}.twig`)) {
       return filePath
     }
   }
